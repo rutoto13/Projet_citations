@@ -1,0 +1,13 @@
+Dossier des fonds d'écran
+=========================
+
+Déposez ici vos images de fond. Les noms enregistrés dans la table
+« images » de la base sont : fond1.jpg, fond2.jpg ... fond9.jpg.
+
+- Pour ajouter une image : copiez le fichier ici, puis ajoutez son nom
+  dans la table images (phpMyAdmin > table images > Insérer).
+- Noms acceptés : lettres sans accent, chiffres, tiret, tiret bas et
+  point, avec l'extension .jpg, .jpeg, .png, .webp ou .avif.
+- Une image dont le nom est en base mais dont le fichier est absent
+  est simplement ignorée : le site ne casse pas.
+- Conseil : format paysage 16/9, environ 1920 x 1080 px, moins de 400 Ko.

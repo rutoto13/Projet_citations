@@ -1,0 +1,854 @@
+/* =====================================================================
+   css/style.css — Feuille de style unique du site
+   ---------------------------------------------------------------------
+   Sommaire
+    1. Variables : couleurs, polices, tailles (à modifier ici)
+    2. Base
+    3. Éléments communs : boutons, champs, messages
+    4. Barre du haut et bloc compte
+    5. Accueil : zone du haut (fond d'écran et citation du moment)
+    6. Accueil : liste des citations en cartes
+    7. Pages formulaire : connexion, inscription, ajout, modification
+    8. Administration : tableau et boîte de confirmation
+    9. Notifications et pied de page
+   10. Écrans étroits (téléphones)
+   11. Préférence « réduire les animations »
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. VARIABLES
+   ===================================================================== */
+:root {
+  /* --- Couleurs : nuit d'encre, papier ancien, or patiné --- */
+  --encre: #11151d;                        /* fond général, bleu nuit */
+  --encre-claire: #1b2230;                 /* surfaces sombres pleines */
+  --papier: #f4ede1;                       /* texte principal */
+  --papier-doux: rgba(244, 237, 225, .76); /* texte secondaire */
+  --papier-discret: rgba(244, 237, 225, .55);
+  --or: #e2b764;                           /* accent : guillemets, bouton principal */
+  --or-clair: #f1d394;
+  --or-sombre: #2a1d07;                    /* texte posé sur l'or */
+  --sauge: #9cc7a3;                        /* succès */
+  --grenat: #ec8d80;                       /* erreur, suppression */
+
+  /* --- Verre dépoli et bordures --- */
+  --verre: rgba(17, 21, 29, .46);          /* blocs posés sur une photo */
+  --verre-dense: rgba(17, 21, 29, .72);    /* formulaires : plus opaque */
+  --bordure: rgba(244, 237, 225, .14);
+  --bordure-forte: rgba(244, 237, 225, .28);
+  --flou: blur(14px) saturate(1.2);
+
+  /* --- Polices --- */
+  --police-citation: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --police-texte: "Karla", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* --- Tailles de texte --- */
+  --taille-texte: 1rem;
+  --taille-petit: .875rem;
+  --taille-citation-hero: clamp(1.75rem, 3.3vw, 3.1rem);
+  --taille-citation-carte: 1.4rem;
+  --taille-citation-courte: 1.85rem;
+  --taille-titre: clamp(2rem, 4vw, 2.75rem);
+
+  /* --- Formes, ombres, mouvements --- */
+  --rayon-grand: 26px;
+  --rayon: 18px;
+  --rayon-petit: 12px;
+  --ombre: 0 30px 70px rgba(0, 0, 0, .42);
+  --ombre-legere: 0 10px 28px rgba(0, 0, 0, .28);
+  --transition: .25s ease;
+  --largeur-max: 1180px;
+}
+
+
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: 1.55;
+  color: var(--papier);
+  background: var(--encre);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+ul { padding-left: 1.2rem; }
+
+a { color: var(--or-clair); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { color: var(--papier); }
+
+:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--or); color: var(--or-sombre); }
+
+/* Texte réservé aux lecteurs d'écran */
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* =====================================================================
+   3. ÉLÉMENTS COMMUNS
+   ===================================================================== */
+
+/* --- Boutons --- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .85rem 1.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 600 .95rem/1.2 var(--police-texte);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition),
+              background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+.bouton:hover { transform: translateY(-1px); }
+.bouton:active { transform: translateY(0); }
+.bouton:disabled { opacity: .6; cursor: wait; transform: none; }
+
+/* Bouton principal : l'or, réservé à l'action importante de la page */
+.bouton-principal {
+  background: linear-gradient(180deg, var(--or-clair), var(--or));
+  color: var(--or-sombre);
+  box-shadow: 0 6px 20px rgba(226, 183, 100, .22);
+}
+.bouton-principal:hover { color: var(--or-sombre); box-shadow: 0 10px 28px rgba(226, 183, 100, .36); }
+
+.bouton-secondaire {
+  background: rgba(244, 237, 225, .06);
+  border-color: var(--bordure-forte);
+  color: var(--papier);
+}
+.bouton-secondaire:hover { background: rgba(244, 237, 225, .13); color: var(--papier); }
+
+.bouton-danger {
+  background: transparent;
+  border-color: rgba(236, 141, 128, .5);
+  color: var(--grenat);
+}
+.bouton-danger:hover { background: rgba(236, 141, 128, .14); color: #f8b9b0; }
+
+.bouton-danger-plein { background: var(--grenat); color: #2d0f0b; }
+.bouton-danger-plein:hover { background: #f2a196; color: #2d0f0b; }
+
+.bouton-petit { padding: .5rem 1rem; font-size: .85rem; }
+.bouton-bloc { width: 100%; }
+
+/* --- Formulaires --- */
+.formulaire { display: grid; gap: 1.3rem; }
+
+.champ { display: grid; gap: .45rem; }
+.champ label { font-weight: 600; font-size: .93rem; }
+
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: .8rem 1rem;
+  font: inherit;
+  color: var(--papier);
+  background: rgba(244, 237, 225, .07);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon-petit);
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+/* La zone de saisie d'une citation utilise déjà la police des citations */
+.champ textarea {
+  min-height: 9rem;
+  resize: vertical;
+  font-family: var(--police-citation);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+.champ input::placeholder,
+.champ textarea::placeholder { color: rgba(244, 237, 225, .35); }
+
+.champ input:focus,
+.champ textarea:focus {
+  outline: none;
+  border-color: var(--or);
+  background: rgba(244, 237, 225, .1);
+  box-shadow: 0 0 0 3px rgba(226, 183, 100, .22);
+}
+.champ [aria-invalid="true"] { border-color: var(--grenat); }
+
+.aide { font-size: .83rem; color: var(--papier-discret); }
+
+.formulaire-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .35rem;
+}
+
+/* --- Messages de succès et d'erreur --- */
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: .8rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid;
+  border-radius: var(--rayon-petit);
+  font-size: .93rem;
+  line-height: 1.45;
+}
+.message::before {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-top: -.05rem;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: .8rem;
+}
+.message ul { margin-top: .35rem; }
+.message li + li { margin-top: .2rem; }
+
+.message-erreur {
+  background-color: rgba(236, 141, 128, .12);
+  border-color: rgba(236, 141, 128, .45);
+  color: #fcd9d3;
+}
+.message-erreur::before { content: "!"; background: var(--grenat); color: #2d0f0b; }
+
+.message-succes {
+  background-color: rgba(156, 199, 163, .12);
+  border-color: rgba(156, 199, 163, .45);
+  color: #dcefdf;
+}
+.message-succes::before { content: "✓"; background: var(--sauge); color: #102414; }
+
+/* Encadré « liste vide » ou « aucun résultat » */
+.vide {
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed var(--bordure-forte);
+  border-radius: var(--rayon);
+  text-align: center;
+  color: var(--papier-doux);
+}
+.vide p + p { margin-top: .4rem; }
+
+
+/* =====================================================================
+   4. BARRE DU HAUT ET BLOC COMPTE
+   ===================================================================== */
+.barre {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 4vw, 3rem);
+}
+/* Sur l'accueil, la barre est posée sur la photo */
+.page-accueil .barre { position: absolute; top: 0; left: 0; right: 0; }
+
+.marque {
+  font-family: var(--police-citation);
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+}
+.marque a { color: var(--papier); text-decoration: none; }
+.marque a:hover { color: var(--or-clair); }
+.marque small {
+  display: block;
+  margin-top: .3rem;
+  font-family: var(--police-texte);
+  font-size: .8rem;
+  font-weight: 400;
+  color: var(--papier-doux);
+}
+
+/* Bloc compte en haut à droite (verre dépoli) */
+.compte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .35rem;
+  padding: .55rem;
+  background: var(--verre);
+  -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-legere);
+}
+.compte-nom { padding: 0 .55rem; font-size: .9rem; color: var(--papier-doux); }
+.compte-nom strong { color: var(--papier); }
+
+.badge-admin {
+  margin-left: .35rem;
+  padding: .12rem .5rem;
+  border: 1px solid rgba(226, 183, 100, .4);
+  border-radius: 999px;
+  background: rgba(226, 183, 100, .16);
+  color: var(--or-clair);
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.lien-compte {
+  display: inline-block;
+  padding: .45rem .8rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--papier);
+  font: 500 .88rem/1.2 var(--police-texte);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+.lien-compte:hover { background: rgba(244, 237, 225, .11); color: var(--papier); }
+.lien-compte[aria-current="page"] { background: rgba(244, 237, 225, .14); }
+
+/* Formulaire de déconnexion affiché comme un lien */
+.form-lien { display: inline; }
+
+
+/* =====================================================================
+   5. ACCUEIL : ZONE DU HAUT
+   ===================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* format 16/9, sans dépasser la hauteur de l'écran */
+  height: clamp(560px, 56.25vw, 100svh);
+  background: radial-gradient(ellipse at 30% 40%, #2b3447, var(--encre) 72%);
+}
+
+/* Copie floutée de l'image : remplit les bandes autour de l'image entière */
+.hero-flou {
+  position: absolute;
+  inset: -60px;
+  background-position: center;
+  background-size: cover;
+  filter: blur(40px) brightness(.5) saturate(1.15);
+}
+
+/* Les deux calques d'image : l'image est affichée entière (contain) */
+.fond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 2.5s ease;
+}
+.fond.visible { opacity: 1; }
+
+/* Voile : assombrit le côté de la citation et fond le bas dans la page */
+.voile {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(17, 21, 29, .55) 0%, rgba(17, 21, 29, .15) 55%, rgba(17, 21, 29, 0) 80%),
+    linear-gradient(180deg, rgba(17, 21, 29, .5) 0%, rgba(17, 21, 29, 0) 24%, rgba(17, 21, 29, 0) 68%, var(--encre) 100%);
+}
+
+.hero-contenu {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 7.5rem clamp(1.25rem, 6vw, 5rem) 5.5rem;
+}
+
+/* --- La citation du moment : le cœur du site --- */
+.citation-du-moment {
+  position: relative;
+  max-width: 38rem;
+  padding: clamp(2rem, 3.2vw, 3rem) clamp(1.6rem, 3.2vw, 3rem) clamp(1.6rem, 2.6vw, 2.4rem);
+  background: var(--verre);
+ /* -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);*/
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
+  box-shadow: var(--ombre);
+  transition: opacity .9s ease, transform .9s ease, filter .9s ease;
+  animation: apparition 1.1s ease .2s backwards;   /* « backwards » : n'empêche pas la classe .sortie */
+}
+/* État pendant le changement de citation (géré par script.js) */
+.citation-du-moment.sortie { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+
+/* Grand guillemet ouvrant décoratif, accroché au coin du bloc */
+.citation-du-moment::before {
+  content: "«";
+  position: absolute;
+  top: -.42em;
+  left: .14em;
+  font-family: var(--police-citation);
+  font-size: clamp(5.5rem, 9vw, 8.5rem);
+  line-height: 1;
+  color: var(--or);
+  text-shadow: 0 6px 30px rgba(0, 0, 0, .4);
+  pointer-events: none;
+}
+
+.citation-du-moment blockquote {
+  font-family: var(--police-citation);
+  font-size: var(--taille-citation-hero);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.17;
+  text-wrap: balance;
+}
+/* Guillemet fermant, discret, en fin de phrase */
+.citation-du-moment blockquote::after { content: "\00a0»"; font-style: normal; color: var(--or); }
+
+.citation-du-moment figcaption {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin-top: 1.3rem;
+  font-size: 1.02rem;
+  color: var(--papier-doux);
+}
+.citation-du-moment figcaption::before { content: ""; width: 2.5rem; height: 1px; background: var(--or); }
+
+/* --- Bas de la zone : lien vers la liste et bouton pause --- */
+.hero-pied {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 clamp(1.25rem, 6vw, 5rem);
+}
+.lien-descendre {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--papier-doux);
+  font-size: .92rem;
+  text-decoration: none;
+}
+.lien-descendre::after {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--transition);
+}
+.lien-descendre:hover { color: var(--papier); }
+.lien-descendre:hover::after { transform: translateY(1px) rotate(45deg); }
+
+.bouton-pause {
+  padding: .45rem .95rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--verre);
+  -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);
+  color: var(--papier-doux);
+  font: 500 .82rem/1.2 var(--police-texte);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+.bouton-pause:hover { color: var(--papier); border-color: var(--bordure-forte); }
+.bouton-pause[aria-pressed="true"] { color: var(--or-clair); border-color: rgba(226, 183, 100, .45); }
+.commandes-citation { display: flex; gap: .5rem; }
+
+
+/* =====================================================================
+   6. ACCUEIL : LISTE DES CITATIONS
+   ===================================================================== */
+.suite {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem) 4.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.suite-entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem 2rem;
+  margin-bottom: 2.5rem;
+}
+.suite-entete h2 {
+  font-family: var(--police-citation);
+  font-size: var(--taille-titre);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.suite-entete p { max-width: 52ch; margin-top: .45rem; color: var(--papier-doux); }
+
+.suite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+
+/* Champ de recherche avec une petite loupe dessinée en SVG */
+.recherche input {
+  width: 15rem;
+  padding: .78rem 1rem .78rem 2.6rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: 999px;
+  background: rgba(244, 237, 225, .06)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4ede1' stroke-opacity='.6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")
+    no-repeat 1rem center / 1rem;
+  color: var(--papier);
+  font: inherit;
+  font-size: .92rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.recherche input::placeholder { color: var(--papier-discret); }
+.recherche input:focus {
+  outline: none;
+  border-color: var(--or);
+  box-shadow: 0 0 0 3px rgba(226, 183, 100, .2);
+}
+
+/* --- Cartes en colonnes (hauteurs libres, façon mosaïque) --- */
+.cartes { columns: 19rem; column-gap: 1.5rem; }
+
+.carte {
+  position: relative;
+  display: inline-block;     /* nécessaire pour ne pas couper une carte entre deux colonnes */
+  width: 100%;
+  margin-bottom: 1.5rem;
+  padding: 1.7rem 1.65rem 1.3rem;
+  break-inside: avoid;
+  background: linear-gradient(160deg, rgba(244, 237, 225, .075), rgba(244, 237, 225, .025));
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  transition: border-color var(--transition);
+  cursor: pointer;
+}
+.carte:hover { border-color: rgba(226, 183, 100, .38); }
+
+.carte-texte {
+  font-family: var(--police-citation);
+  font-size: var(--taille-citation-carte);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.34;
+}
+.carte-texte::before { content: "«\00a0"; font-style: normal; color: var(--or); }
+.carte-texte::after  { content: "\00a0»"; font-style: normal; color: var(--or); }
+
+/* Citations courtes : composées plus grand */
+.carte-courte .carte-texte { font-size: var(--taille-citation-courte); line-height: 1.2; }
+
+.carte-auteur { margin-top: 1rem; font-weight: 600; font-size: .95rem; color: var(--or-clair); }
+
+.carte-meta {
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--bordure);
+  font-size: .8rem;
+  color: var(--papier-discret);
+}
+.carte-meta strong { font-weight: 600; color: var(--papier-doux); }
+
+
+/* =====================================================================
+   7. PAGES FORMULAIRE
+   ===================================================================== */
+
+/* Fond photographique fixe, fortement voilé */
+.fond-fixe {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--encre);
+  background-position: center;
+  background-size: cover;
+}
+.fond-fixe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 35%, rgba(17, 21, 29, .45), rgba(17, 21, 29, .88) 75%);
+}
+
+/* Sans photo disponible : un dégradé suffit */
+.page-formulaire,
+.page-admin { background: radial-gradient(ellipse at 50% 0%, #26304a, var(--encre) 70%) fixed; }
+
+.contenu-centre {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 1rem clamp(1rem, 4vw, 2rem) 3rem;
+}
+
+/* Le panneau en verre dépoli qui contient le formulaire */
+.panneau {
+  width: 100%;
+  max-width: 30rem;
+  padding: clamp(1.75rem, 4.5vw, 2.85rem);
+  background: var(--verre-dense);
+  -webkit-backdrop-filter: var(--flou);
+  backdrop-filter: var(--flou);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
+  box-shadow: var(--ombre);
+  animation: apparition .6s ease backwards;
+}
+.panneau-large { max-width: 42rem; }
+
+.panneau h1 {
+  font-family: var(--police-citation);
+  font-size: var(--taille-titre);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.chapeau { margin: .55rem 0 1.75rem; color: var(--papier-doux); }
+.chapeau strong { color: var(--papier); }
+.panneau > .message { margin-bottom: 1.4rem; }
+
+.panneau-bas {
+  margin-top: 1.75rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--bordure);
+  text-align: center;
+  font-size: .93rem;
+  color: var(--papier-doux);
+}
+
+
+/* =====================================================================
+   8. ADMINISTRATION
+   ===================================================================== */
+.contenu-admin {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+.panneau-admin { max-width: none; }
+
+.admin-entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  margin-bottom: 1.75rem;
+}
+.admin-entete .chapeau { margin-bottom: 0; }
+
+/* --- Tableau --- */
+.tableau-conteneur {
+  overflow-x: auto;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+.tableau { width: 100%; border-collapse: collapse; font-size: .92rem; }
+
+.tableau th {
+  padding: .9rem 1.1rem;
+  background: rgba(244, 237, 225, .05);
+  border-bottom: 1px solid var(--bordure-forte);
+  color: var(--papier-doux);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+.tableau td {
+  padding: 1.1rem;
+  border-bottom: 1px solid var(--bordure);
+  vertical-align: top;
+}
+.tableau tbody tr { transition: background-color var(--transition); }
+.tableau tbody tr:hover { background: rgba(244, 237, 225, .035); }
+.tableau tbody tr:last-child td { border-bottom: 0; }
+
+.tableau-citation {
+  max-width: 36rem;
+  font-family: var(--police-citation);
+  font-size: 1.18rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+.tableau-auteur { margin-top: .3rem; color: var(--or-clair); font-weight: 600; font-size: .88rem; }
+
+.colonne-id { color: var(--papier-discret); font-variant-numeric: tabular-nums; }
+.colonne-date { white-space: nowrap; color: var(--papier-doux); }
+
+.tableau-actions { display: flex; justify-content: flex-end; gap: .5rem; white-space: nowrap; }
+
+/* --- Boîte de confirmation de suppression --- */
+.dialogue {
+  width: calc(100% - 2rem);
+  max-width: 29rem;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon-grand);
+  background: var(--encre-claire);
+  color: var(--papier);
+  box-shadow: var(--ombre);
+}
+.dialogue[open] { animation: apparition .3s ease; }
+.dialogue::backdrop {
+  background: rgba(8, 10, 15, .68);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.dialogue-contenu { padding: 2rem; }
+.dialogue h2 {
+  font-family: var(--police-citation);
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.dialogue blockquote {
+  margin: 1.1rem 0 .9rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--grenat);
+  font-family: var(--police-citation);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--papier-doux);
+}
+.dialogue .formulaire-actions { justify-content: flex-end; margin-top: 1.5rem; }
+
+
+/* =====================================================================
+   9. NOTIFICATIONS ET PIED DE PAGE
+   ===================================================================== */
+
+/* Messages flash : en haut de l'écran, disparaissent seuls après 6 s */
+.notifications {
+  position: fixed;
+  z-index: 100;
+  top: 1rem;
+  left: 50%;
+  display: grid;
+  gap: .6rem;
+  width: min(30rem, calc(100% - 2rem));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.notifications .message {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--ombre-legere);
+  animation: notification-entree .45s ease both, notification-sortie .5s ease 3s forwards;
+}
+.notifications .message-succes { background-color: rgba(28, 46, 36, .94); }
+.notifications .message-erreur { background-color: rgba(56, 28, 28, .94); }
+
+.pied {
+  padding: 2rem clamp(1rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--bordure);
+  text-align: center;
+  font-size: .82rem;
+  color: var(--papier-discret);
+}
+.page-formulaire .pied,
+.page-admin .pied { border-top: 0; }
+
+/* --- Animations --- */
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes notification-entree {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes notification-sortie {
+  to { opacity: 0; transform: translateY(-12px); visibility: hidden; }
+}
+@keyframes masquer {
+  to { opacity: 0; visibility: hidden; }
+}
+
+
+/* =====================================================================
+   10. ÉCRANS ÉTROITS
+   ===================================================================== */
+@media (max-width: 760px) {
+  /* Barre : titre au-dessus, bloc compte en dessous */
+  .barre { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .compte { justify-content: flex-start; }
+
+  /* Zone du haut : tout l'écran, citation en bas */
+  .hero { height: auto; min-height: 100svh; }
+  .hero-contenu { align-items: flex-end; min-height: 100svh; padding-top: 15rem; padding-bottom: 5.5rem; }
+  .citation-du-moment::before { top: -.38em; }
+
+  .suite-actions,
+  .recherche,
+  .recherche input { width: 100%; }
+  .suite-actions .bouton { width: 100%; }
+
+  /* Tableau d'administration : chaque ligne devient un bloc */
+  .tableau thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tableau,
+  .tableau tbody,
+  .tableau tr,
+  .tableau td { display: block; width: 100%; }
+  .tableau tr { padding: 1.1rem 1.1rem .9rem; border-bottom: 1px solid var(--bordure); }
+  .tableau tbody tr:last-child { border-bottom: 0; }
+  .tableau td { padding: .25rem 0; border: 0; }
+  .tableau td[data-label="N°"]::before,
+  .tableau td[data-label="Déposée par"]::before,
+  .tableau td[data-label="Date"]::before {
+    content: attr(data-label) " : ";
+    color: var(--papier-discret);
+  }
+  .tableau-actions { justify-content: flex-start; padding-top: .7rem; }
+
+  .dialogue .formulaire-actions { flex-direction: column-reverse; align-items: stretch; }
+}
+
+
+/* =====================================================================
+   11. RÉDUIRE LES ANIMATIONS (réglage du système de l'utilisateur)
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+  }
+  /* Les notifications disparaissent sans mouvement, après 8 s */
+  .notifications .message { animation: masquer 0s linear 8s forwards !important; }
+}
