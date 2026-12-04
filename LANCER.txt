@@ -1,0 +1,31 @@
+LANCER LE SITE EN LOCAL (WAMP, XAMPP, MAMP, Laragon, LAMP...)
+==============================================================
+
+  1. Copier le dossier « citations » dans le dossier web :
+        WAMP    : C:\wamp64\www\
+        XAMPP   : C:\xampp\htdocs\
+        MAMP    : /Applications/MAMP/htdocs/
+        LAMP    : /var/www/html/
+  2. Démarrer Apache ET MySQL (les deux au vert)
+  3. Ouvrir  http://localhost/citations
+
+C'est tout : au tout premier chargement, le site crée lui-même la base
+« citations », les tables, les données d'exemple et les deux utilisateurs
+MySQL (il utilise le compte root local : mot de passe vide ou « root »).
+Ça prend une seconde. Les chargements suivants ne refont rien.
+
+Comptes de test
+---------------
+  admin   / Admin#2026    (administration : modifier / supprimer)
+  lecteur / Lecteur#2026  (visiteur)
+
+Pour repartir de zéro : supprimer la base « citations » dans phpMyAdmin,
+puis recharger la page.
+
+Si ça ne marche pas
+-------------------
+  - Page « Service indisponible » : MySQL n'est pas démarré, ou le compte
+    root a un mot de passe particulier. Solution : phpMyAdmin > Importer >
+    sql/0_installation_complete.sql, puis recharger.
+  - MAMP avec MySQL sur le port 8889 : mettre 8889 dans BDD_PORT (partie LOCAL)
+    (includes/config.php).

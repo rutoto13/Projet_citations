@@ -1,0 +1,42 @@
+Dictionnaire de citations : arborescence du projet
+==================================================
+
+citations/
+├── .htaccess                    Réglages Apache : pas de liste des dossiers, fichiers .sql/.md/.txt bloqués
+├── LANCER.txt                   Mode d'emploi en une page : dossier dans www, Apache + MySQL, http://localhost/citations
+├── ARBORESCENCE.txt             Ce fichier
+├── README.md                    Présentation, installation, déploiement alwaysdata, sécurité, choix
+│
+├── index.php                    Accueil : citation du moment (15 s), fond d'écran (10 s), liste en cartes   [étape 5]
+├── connexion.php                Connexion : password_verify(), rôle enregistré en session
+├── inscription.php              Création de compte : password_hash(), rôle toujours « visiteur »
+├── deconnexion.php              Déconnexion (formulaire POST protégé par jeton)
+├── ajouter.php                  Formulaire d'ajout d'une citation, étapes commentées                       [étape 4]
+├── admin.php                    Administration : tableau de toutes les citations (CRUD)                     [étape 6]
+├── modifier.php                 Modification d'une citation (admin)                                         [étape 6]
+├── supprimer.php                Suppression d'une citation (admin, POST uniquement)                         [étape 6]
+│
+├── css/
+│   └── style.css                Feuille de style unique : variables en tête, sections commentées
+│
+├── img/
+│   ├── LISEZMOI.txt             Où déposer les fonds d'écran et comment les déclarer en base
+│   └── fond1.jpg … fond9.jpg    VOS images (non fournies) ; la base ne stocke que leurs noms
+│
+├── includes/                    Fichiers inclus par les pages, jamais appelés directement
+│   ├── .htaccess                Interdit tout accès depuis le navigateur
+│   ├── config.php               Identifiants MySQL : bloc LOCAL (localhost) ou ALWAYSDATA, choisi selon le nom d'hôte [étapes 2 et 3]
+│   ├── bdd.php                  connexionBdd() : utilisateur MySQL selon le rôle ; crée base + utilisateurs au 1er lancement local [étape 3]
+│   ├── fonctions.php            Session, contrôle des rôles, échappement XSS, jeton CSRF, validations
+│   ├── entete.php               Début de page commun : <head>, barre du haut, bloc compte, notifications
+│   └── pied.php                 Fin de page commune : pied de page, chargement des scripts
+│
+├── js/
+│   ├── script.js                Accueil : rotation des citations et des fonds, pause, recherche
+│   └── admin.js                 Administration : boîte de confirmation avant suppression
+│
+└── sql/
+    ├── .htaccess                Interdit tout accès depuis le navigateur
+    ├── 0_installation_complete.sql  Installation locale en UN seul import : base + tables + données + 2 utilisateurs (secours)
+    ├── 1_structure_donnees.sql  Tables, clés, types + comptes de test, citations et images d'exemple     [étape 1]
+    └── 2_utilisateurs_mysql.sql Création des deux utilisateurs MySQL et de leurs droits (GRANT)        [étape 3]
